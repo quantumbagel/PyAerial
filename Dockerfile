@@ -12,7 +12,7 @@ COPY web/ ./web/
 RUN cd web && npm run build
 
 # ---- dump1090 ---------------------------------------------------------------
-FROM ubuntu:noble-20260917@sha256:534baea6a22c03a63003dbc8dbe78fe34bc0d7e595d9a9dc9834884ff530eb55 AS dump1090build
+FROM ubuntu:noble-20261110@sha256:73b999393d07f2bf65a40373778a44dc9a6d54ad7718d29247d8ff9413c4d6a8 AS dump1090build
 # Bump tag and commit together; the build fails if the tag no longer points at the commit.
 ARG DUMP1090_TAG=v11.1
 ARG DUMP1090_COMMIT=0339a57b89cd6e61856cbb13ae342c31ae7be5ac
@@ -27,7 +27,7 @@ RUN git clone --depth 1 --branch "${DUMP1090_TAG}" --recurse-submodules \
         DUMP1090_VERSION="${DUMP1090_TAG}" dump1090
 
 # ---- python venv ------------------------------------------------------------
-FROM ubuntu:noble-20260917@sha256:534baea6a22c03a63003dbc8dbe78fe34bc0d7e595d9a9dc9834884ff530eb55 AS pybuild
+FROM ubuntu:noble-20261110@sha256:73b999393d07f2bf65a40373778a44dc9a6d54ad7718d29247d8ff9413c4d6a8 AS pybuild
 RUN DEBIAN_FRONTEND=noninteractive apt-get update && \
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3 python3-venv && \
     rm -rf /var/lib/apt/lists/*
@@ -41,7 +41,7 @@ COPY --from=webbuild /opt/PyAerial/src/pyaerial/static /src/pyaerial/src/pyaeria
 RUN pip install --no-deps --no-build-isolation /src/pyaerial && pip check
 
 # ---- runtime ----------------------------------------------------------------
-FROM ubuntu:noble-20260917@sha256:534baea6a22c03a63003dbc8dbe78fe34bc0d7e595d9a9dc9834884ff530eb55
+FROM ubuntu:noble-20261110@sha256:73b999393d07f2bf65a40373778a44dc9a6d54ad7718d29247d8ff9413c4d6a8
 
 RUN DEBIAN_FRONTEND=noninteractive apt-get update && \
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
