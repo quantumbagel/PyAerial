@@ -177,7 +177,7 @@ services:
     # environment, or `docker inspect`; it lives in the root-only volume, as it
     # already does in .env.
     <<: *hardening
-    image: redis:7.4.11-alpine@sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     container_name: pyaerial_redis_config
     restart: "no"
     user: "999:1000"
@@ -198,7 +198,7 @@ services:
         mv /data/redis.conf.new /data/redis.conf
   redis:
     <<: *hardening
-    image: redis:7.4.11-alpine@sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     container_name: pyaerial_redis
     restart: always
     # Run as the image's redis user directly so the entrypoint needs no setuid/chown
