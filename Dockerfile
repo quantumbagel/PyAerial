@@ -3,7 +3,7 @@
 # ---- web portal -------------------------------------------------------------
 # Node 22 LTS, matching CI's setup-node. The web toolchain needs >= 22.22.2
 # (jsdom 30); the old 22.16 hold (tsc SyntaxError on 22.23) no longer reproduces.
-FROM node:22.23-bookworm-slim@sha256:4b150b48b4116e2a22f2c39cc27025fbf4f153e2078fd3b14d159fdb5c7279da AS webbuild
+FROM node:22.23-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb AS webbuild
 ENV NODE_DISABLE_COMPILE_CACHE=1
 WORKDIR /opt/PyAerial
 COPY web/package.json web/package-lock.json ./web/
